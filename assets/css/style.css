@@ -238,14 +238,14 @@ p{margin:0 0 16px}
 .prose__lead{font-size:19px;line-height:31px;color:var(--navy-deep)}
 .prose p{font-size:16px;line-height:28px}
 .prose__h{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:36px 0 12px;padding-top:26px;border-top:1px solid var(--line)}
-.prose__day{font-size:22px;line-height:1.3;color:var(--navy-deep);margin:30px 0 10px;padding-left:16px;border-left:4px solid var(--navy)}
+.prose__day{font-size:22px;line-height:1.3;color:var(--navy-deep);margin:36px 0 10px}
 .ticks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
 .ticks li{position:relative;padding-left:28px;font-size:15px;line-height:24px}
 .ticks li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%23002d55' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") center no-repeat}
 
 /* Booking card */
 .book{position:sticky;top:130px}
-.book__card{border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,30,57,.08)}
+.book__card{border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .book__price{font-size:26px;line-height:1.2;font-weight:800;color:var(--navy-deep);margin:6px 0 18px}
 .book__facts{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid var(--line)}
 .book__facts li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -292,7 +292,7 @@ p{margin:0 0 16px}
 /* Team */
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .member{border:1px solid var(--line);border-radius:16px;padding:32px 24px;text-align:center;transition:box-shadow .25s,transform .25s}
-.member:hover{box-shadow:0 12px 30px rgba(0,30,57,.1);transform:translateY(-3px)}
+.member:hover{box-shadow:0 12px 30px rgba(0,0,0,.1);transform:translateY(-3px)}
 .member__avatar{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--navy);color:#fff;font-size:28px;font-weight:800;letter-spacing:.04em}
 .member__name{font-size:20px;margin:0 0 4px;color:var(--navy-deep)}
 .member p{margin:0;color:var(--muted);font-size:15px}
@@ -319,7 +319,7 @@ p{margin:0 0 16px}
 .contact__list{list-style:none;padding:0;margin:0 0 28px}
 .contact__list li{padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 .contact__list span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(0,30,57,.08);display:grid;gap:16px}
+.form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:grid;gap:16px}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--navy-deep)}
 .form input,.form select,.form textarea{font:400 15px/1.4 var(--font);padding:12px 14px;border:1px solid #c9d2da;border-radius:10px;color:var(--ink);background:#fff}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:transparent}
@@ -347,3 +347,4 @@ p{margin:0 0 16px}
   .album__item:nth-child(4){grid-column:auto}
   .banner__sub--quote{font-size:18px}
 }
+.team__title{margin-top:48px}

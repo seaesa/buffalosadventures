@@ -51,7 +51,8 @@ burger.addEventListener('click', () => {
 const lb = $('#lightbox');
 if (lb) {
   const items = $$('.album__item');
-  const img = $('img', lb);
+  const img = lb.appendChild(document.createElement("img"));
+  img.alt = "";
   let i = 0;
   const show = n => { i = (n + items.length) % items.length; img.src = items[i].dataset.full; lb.hidden = false; document.body.style.overflow = 'hidden'; };
   const close = () => { lb.hidden = true; document.body.style.overflow = ''; };

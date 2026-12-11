@@ -42,10 +42,22 @@ $$('[data-carousel]').forEach(c => {
 const header = $('#header');
 addEventListener('scroll', () => header.classList.toggle('is-scrolled', scrollY > 10), {passive: true});
 const burger = $('#burger');
-burger.addEventListener('click', () => {
-  const open = $('.header__nav').classList.toggle('is-open');
+const nav = $('.header__nav');
+const setMenu = open => {
+  nav.classList.toggle('is-open', open);
   burger.setAttribute('aria-expanded', open);
-});
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (open) nav.style.maxHeight = (innerHeight - header.getBoundingClientRect().bottom + nav.offsetHeight) + 'px';
+};
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+$$('.drop__toggle').forEach(t => t.addEventListener('click', () => {
+  const open = t.parentElement.classList.toggle('is-open');
+  t.setAttribute('aria-expanded', open);
+}));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+matchMedia('(min-width:1025px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
 // Photo lightbox
 const lb = $('#lightbox');

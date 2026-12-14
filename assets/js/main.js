@@ -19,14 +19,12 @@ if (grid) {
 
 // Hero slideshow (6s)
 const slides = $$('.hero__slide');
-const caption = $('#heroCaption');
 if (slides.length > 1) {
   let cur = 0;
   setInterval(() => {
     slides[cur].classList.remove('is-active');
     cur = (cur + 1) % slides.length;
     slides[cur].classList.add('is-active');
-    if (caption) caption.textContent = $('figcaption', slides[cur]).textContent;
   }, 6000);
 }
 

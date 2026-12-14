@@ -365,3 +365,32 @@ p{margin:0 0 16px}
 /* Grid children may shrink below their content (long <select> options pushed the contact page wider than the screen) */
 .contact>*,.detail>*,.split>*,.feature>*,.duo>*{min-width:0}
 .form select,.form input,.form textarea{max-width:100%;min-width:0;width:100%}
+
+/* Flexible-length tour: day picker + itinerary accordion */
+.days{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px}
+.days__label,.days__unit{font-weight:600;color:var(--muted)}
+.days__btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 16px var(--font);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.days__btn:hover{border-color:var(--navy)}
+.days__btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.days__sum{margin:0 0 18px;color:var(--muted)}
+.days__sum strong{color:var(--ink)}
+.itin{display:grid;gap:10px}
+.itin__day{border-radius:8px;background:var(--sky);overflow:hidden}
+.itin__day[hidden]{display:none}
+.itin__day summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 20px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.itin__day summary::-webkit-details-marker{display:none}
+.itin__day summary:hover{background:#3a6a5f}
+.itin__chev{flex:none;width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.itin__day[open] .itin__chev{transform:rotate(225deg) translate(-2px,-2px)}
+.itin__title{flex:1}
+.itin__km{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.itin__bike{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.itin__body{padding:16px 20px 4px}
+.itin__body p{margin:0 0 12px}
+.itin__night{font-weight:600;color:var(--navy-deep)}
+.itin__note{font-size:14px;color:var(--muted);margin-top:12px}
+@media (max-width:760px){
+  .itin__day summary{flex-wrap:wrap;gap:6px 12px;padding:12px 16px}
+  .itin__km{margin-left:23px;font-weight:600}
+  .itin__title{flex-basis:calc(100% - 40px)}
+}

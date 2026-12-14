@@ -81,11 +81,39 @@ if (lb) {
   });
 }
 
+// Flexible-length tour: picking N days shows that plan's days, renumbers them and sums km
+const itin = $('#itin');
+if (itin) {
+  const plans = JSON.parse(itin.dataset.plans);
+  const days = $$('.itin__day', itin);
+  const show = n => {
+    const keys = plans[n];
+    let lo = 0, hi = 0, i = 0, last;
+    days.forEach(d => {
+      const on = keys.includes(d.dataset.key);
+      d.hidden = !on;
+      if (!on) return;
+      $('.itin__n', d).textContent = ++i;
+      const [a, b] = $('.itin__km', d).textContent.match(/\d+/g).map(Number);
+      lo += a; hi += b; last = d;
+    });
+    $('#kmTotal').textContent = lo + ' - ' + hi;
+    $('#daysTotal').textContent = $('#bookDays').textContent = n + (n > 1 ? ' days' : ' day');
+    $('#daysEnd').textContent = $('.itin__night', last).textContent.replace('Overnight: ', '').replace('—', 'Hue');
+    $('#bookBtn').href = '/contact-us/?tour=cv&days=' + n;
+    $$('.days__btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.days == n));
+  };
+  $$('.days__btn').forEach(b => b.addEventListener('click', () => show(b.dataset.days)));
+  show(plans[params.get('days')] ? params.get('days') : 9);
+}
+
 // Contact form (demo: validates, sends nothing); ?tour=ID preselects
 const form = $('#contactForm');
 if (form) {
   const t = params.get('tour');
   if (t) $('#tourSelect').value = t;
+  const d = params.get('days');
+  if (d) form.message.value = `I'd like the ${d}-day version of this trip.`;
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;

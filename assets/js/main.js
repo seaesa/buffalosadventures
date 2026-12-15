@@ -3,29 +3,56 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const params = new URLSearchParams(location.search);
 
-// Tour filters (home + tours.html); ?len=half|1|multi preselects
+// Adventure filters: length buttons + ?len= / ?dest= / ?q= from the URL (home, /adventures/)
 const grid = $('#tourGrid');
-function applyFilter(f) {
-  $$('.filter').forEach(b => b.classList.toggle('is-active', b.dataset.filter === f));
+const DEST = {'hoi-an': 'Hoi An', hue: 'Hue & Lang Co', 'my-son': 'My Son', mekong: 'Mekong Delta'};
+const want = {len: params.get('len') || 'all', dest: DEST[params.get('dest')] ? params.get('dest') : '', q: (params.get('q') || '').trim()};
+function applyFilter(len = want.len) {
+  want.len = len;
+  const words = want.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  $$('.filter').forEach(b => b.classList.toggle('is-active', b.dataset.filter === len));
   $$('.tour', grid).forEach(el => {
-    el.hidden = !(f === 'all' || el.dataset.len === f);
-    if (!el.hidden) { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }
+    el.hidden = !((len === 'all' || el.dataset.len === len) && (!want.dest || el.dataset.dest === want.dest) && words.every(w => `${el.textContent} ${DEST[el.dataset.dest]}`.toLowerCase().includes(w)));
+    if (!el.hidden) { n++; el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; }
   });
+  const note = $('#filterNote');
+  if (note && (want.dest || want.q)) {
+    note.hidden = false;
+    note.textContent = `${n} adventure${n === 1 ? '' : 's'} for "${want.q || DEST[want.dest]}" `;
+    note.insertAdjacentHTML('beforeend', '<a href="/adventures/">Show all</a>');
+  }
 }
 if (grid) {
   $$('.filter').forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-  if (['half', '1', 'multi'].includes(params.get('len'))) applyFilter(params.get('len'));
+  if (!['all', 'half', '1', 'multi'].includes(want.len)) want.len = 'all';
+  if (want.len !== 'all' || want.dest || want.q) applyFilter();
+  const box = $('#search input');
+  if (box && want.q) box.value = want.q;
 }
 
-// Hero slideshow (6s)
-const slides = $$('.hero__slide');
-if (slides.length > 1) {
-  let cur = 0;
-  setInterval(() => {
-    slides[cur].classList.remove('is-active');
-    cur = (cur + 1) % slides.length;
-    slides[cur].classList.add('is-active');
-  }, 6000);
+// Header search: live matches from window.TOURS; Enter goes to /adventures/?q=
+const search = $('#search');
+if (search && window.TOURS) {
+  const input = $('input', search), out = $('#searchResults'), toggle = $('#searchToggle');
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  input.addEventListener('input', () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { out.hidden = true; return; }
+    const hits = TOURS.filter(t => { const hay = `${t.title} ${DEST[t.dest]} ${t.dur} ${t.desc}`.toLowerCase(); return words.every(w => hay.includes(w)); });
+    out.innerHTML = hits.length
+      ? hits.slice(0, 6).map(t => `<a href="${t.url}"><strong>${esc(t.title)}</strong><span>${esc(DEST[t.dest])} &middot; ${esc(t.dur)}</span></a>`).join('') + (hits.length > 6 ? `<a class="search__all" href="/adventures/?q=${encodeURIComponent(input.value.trim())}">See all ${hits.length} results</a>` : '')
+      : '<p class="search__none">No adventures found. Try "Hoi An", "e-bike" or "family".</p>';
+    out.hidden = false;
+  });
+  search.addEventListener('submit', e => { if (!input.value.trim()) e.preventDefault(); });
+  document.addEventListener('click', e => { if (!search.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) out.hidden = true; });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') { out.hidden = true; input.blur(); } });
+  toggle.addEventListener('click', () => {
+    const open = search.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open);
+    if (open) input.focus();
+  });
 }
 
 // Carousels

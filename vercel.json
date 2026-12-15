@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/tours", "destination": "/adventures/", "permanent": true },
+    { "source": "/tours/:path*", "destination": "/adventures/:path*", "permanent": true }
+  ]
 }

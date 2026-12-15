@@ -13,26 +13,18 @@
 </head>
 <body>
 <header class="header" id="header">
-  <div class="container header__top">
+  <div class="container header__bar">
     <a class="logo" href="/" aria-label="Buffalo's Adventures home"><img src="/assets/img/logo.jpg" alt="Buffalo's Adventures"></a>
-    <form class="search" id="search" action="/adventures/" role="search">
-      <span class="search__icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-      <input type="search" name="q" placeholder="Search adventures" aria-label="Search adventures" autocomplete="off">
-      <div class="search__results" id="searchResults" hidden></div>
-    </form>
-    <div class="header__actions">
-      <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <a class="wa" href="https://wa.me/84854645129" target="_blank" rel="noopener" aria-label="WhatsApp +84 854 645 129"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.8c.3-.6.9-.6 1.2 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.6.3.6.9 0 1.2-.9.6-2 .8-3 .4a8.5 8.5 0 0 1-4.8-4.8c-.4-1-.2-2.1.6-2.8z" fill="currentColor"/></svg><span>+84 854 645 129</span></a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
+    <nav class="header__nav" id="mainNav" aria-label="Main"><a href="/">Home</a><a href="/about-us/">About us</a><a href="/tin-28/our-bicycle/">Our bike</a><a href="/photos/">Photos</a><a href="/contact-us/">Contact us</a></nav>
+    <a class="wa" href="https://wa.me/84854645129" target="_blank" rel="noopener" aria-label="WhatsApp +84 854 645 129"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 7.8c.3-.6.9-.6 1.2 0l.8 1.7c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.7.8c.6.3.6.9 0 1.2-.9.6-2 .8-3 .4a8.5 8.5 0 0 1-4.8-4.8c-.4-1-.2-2.1.6-2.8z" fill="currentColor"/></svg><span>WhatsApp</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
   </div>
-  <div class="header__nav"><nav class="container main-nav" aria-label="Main"><a href="/">Home</a><div class="has-drop"><a href="/about-us/">About Us</a><button class="drop__toggle" type="button" aria-expanded="false" aria-label="Show About Us pages"></button><div class="drop"><a href="/about-us/">About Us</a><a href="/our-team/">Our Team</a><a href="/our-bicycle/">Our Bicycle</a><a href="/testimonials/">Testimonials</a><a href="/photos/">Photos</a></div></div><div class="has-drop"><a href="/destinations/">Destinations</a><button class="drop__toggle" type="button" aria-expanded="false" aria-label="Show Destinations pages"></button><div class="drop"><a href="/adventures/?dest=hoi-an">Hoi An</a><a href="/adventures/?dest=hue">Hue &amp; Lang Co</a><a href="/adventures/?dest=my-son">My Son</a><a href="/adventures/?dest=mekong">Mekong Delta</a></div></div><div class="has-drop"><a href="/adventures/" class="is-current">Adventures</a><button class="drop__toggle" type="button" aria-expanded="false" aria-label="Show Adventures pages"></button><div class="drop"><a href="/adventures/?len=half">Half-day</a><a href="/adventures/?len=1">1 Day</a><a href="/adventures/?len=multi">Multi-day</a><a href="/adventures/central-vietnam-by-bike/">Central Vietnam by Bike (1-9 days)</a><a href="/hoi-an-e-bike/">E-Bike</a><a href="/family-cycling/">Family Cycling</a><a href="/bike-hire/">Bike Hire</a></div></div><a href="/contact-us/">Contact Us</a></nav></div>
 </header>
 <main>
 <section class="phero"><img class="phero__bg" src="https://vietnambybike.com/storage/app/media/8days/cycling-vietnam-holiday-hanoi-to-hoi-an-8-days-5.jpg" alt=""><div class="container phero__inner"><h1 class="phero__title">Hoi An Mountain Bike Ride</h1><p class="phero__sub">1 day</p></div></section>
 <section class="section"><div class="container detail">
   <article class="prose">
-    <p class="crumbs"><a href="/">Home</a> / <a href="/adventures/">Adventures</a> / Hoi An Mountain Bike Ride</p>
+    <p class="crumbs"><a href="/">Home</a> / <a href="/#tours">Adventures</a> / Hoi An Mountain Bike Ride</p>
     <p>This tour is designed for anyone wishing to explore Hoi An suroadings by mountain bike. The route covers approximately 50km, mostly flat and tranquil, with some stretches of dirt roads across various terrains and gentle hills.</p>
 <h2 class="prose__h">ITINNERY</h2>
 <p>Our cycling guide and driver pick you up at your hotel, transfer to our bicycle station, then get fitted with your bike and helmet and listen to a quick briefing.</p>
@@ -89,15 +81,13 @@
 <footer class="footer">
   <div class="container">
     <div class="footer__cols">
-      <div><h4>Explore</h4><a href="/hoi-an-e-bike/">Hoi An E-Bike</a><a href="/our-bicycle/">Our bicycle</a><a href="/bike-hire/">Bike hire</a><a href="/family-cycling/">Family cycling</a></div>
-      <div><h4>Our Company</h4><a href="/our-team/">Our team</a><a href="/about-us/">About us</a><a href="/testimonials/">Testimonials</a><a href="/contact-us/">Contact Us</a></div>
-      <div><h4>Adventures</h4><a href="/adventures/?len=half">1/2 day tours</a><a href="/adventures/?len=1">1 day tours</a><a href="/adventures/?len=multi">Multi-day tours</a><a href="/photos/">Photos</a></div>
-      <div><h4>Contact</h4><p>Address: 21DH - Hoi An - Vietnam.</p><p>info@buffalosadventures.com</p><p>WhatsApp: + 84 854645129</p></div>
+      <div><img class="footer__logo" src="/assets/img/logo.jpg" alt="Buffalo's Adventures" loading="lazy"><p>Address: 21DH - Hoi An - Vietnam.</p><p><a href="mailto:info@buffalosadventures.com">info@buffalosadventures.com</a></p><p><a href="https://wa.me/84854645129" target="_blank" rel="noopener">WhatsApp: + 84 854645129</a></p></div>
+      <div><h4>Our Tours</h4><a href="/contact-us/?type=family">Family tours</a><a href="/contact-us/?type=group">Join in group tours</a><a href="/contact-us/?type=private">Private tours</a><a href="/contact-us/?type=self-guided">Self guided tours</a><a href="/contact-us/?type=solo">Solo tours</a></div>
+      <div><h4>Buffalo's Adventures</h4><a href="/">Home</a><a href="/about-us/">About us</a><a href="/tin-28/our-bicycle/">Our bike</a><a href="/photos/">Photos</a><a href="/contact-us/">Contact us</a></div>
     </div>
     <div class="footer__bottom"><span>Copyright &copy; Buffalo's Adventures.</span><span>Demo website &middot; images via Google Images</span></div>
   </div>
 </footer>
-<script src="/assets/js/data.js"></script>
 <script src="/assets/js/main.js"></script>
 </body>
 </html>

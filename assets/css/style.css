@@ -345,7 +345,6 @@ p{margin:0 0 16px}
 .contact__btns{display:flex;gap:10px;flex-wrap:wrap}
 .pill--wa{background:#25d366;color:#0b2e1c}
 .pill--line{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.footer__logo{height:56px;width:auto;background:#fff;padding:6px 10px;border-radius:8px;margin-bottom:14px}
 @media (max-width:1024px){
   .cards,.points{grid-template-columns:repeat(2,1fr)}
   .styles{grid-template-columns:1fr}
@@ -359,3 +358,31 @@ p{margin:0 0 16px}
   .gallery a:first-child,.gallery a:last-child{grid-column:span 2;grid-row:auto}
   .style{padding:14px 16px;gap:14px}
 }
+
+/* Nav dropdowns */
+.nav__item{position:relative;display:flex;align-items:center}
+.nav__sub{position:absolute;top:100%;left:-16px;min-width:200px;padding:8px 0;background:#fff;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}
+.nav__item:hover .nav__sub,.nav__item:focus-within .nav__sub{opacity:1;visibility:visible;transform:none}
+.header__nav .nav__sub a{display:block;padding:9px 16px;border:0;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.header__nav .nav__sub a:hover{background:var(--sky)}
+@media (max-width:900px){
+  .nav__item{display:block}
+  .nav__item>a{display:block}
+  .nav__sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;padding:0 0 0 16px;min-width:0}
+  .header__nav .nav__sub a{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+}
+
+/* Home hero: title low, scroll arrow */
+.hero{align-items:flex-end}
+.hero__inner{padding-bottom:110px}
+.hero__title{margin:0}
+.hero__down{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff;animation:heroBob 2s ease-in-out 3}
+.hero__down:hover{background:rgba(255,255,255,.15)}
+@keyframes heroBob{50%{transform:translate(-50%,6px)}}
+@media (prefers-reduced-motion:reduce){.hero__down{animation:none}}
+@media (max-width:760px){.hero__inner{padding-bottom:96px}}
+
+/* Our Bicycle banner: taller, keep riders' heads */
+.phero--tall{min-height:600px}
+.phero--tall .phero__bg{object-position:center top}
+@media (max-width:760px){.phero--tall{min-height:440px}}

@@ -372,17 +372,13 @@ p{margin:0 0 16px}
   .header__nav .nav__sub a{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 }
 
-/* Home hero: title low, scroll arrow */
+/* Home hero: title sits low */
 .hero{align-items:flex-end}
-.hero__inner{padding-bottom:110px}
+.hero__inner{padding-bottom:90px}
 .hero__title{margin:0}
-.hero__down{position:absolute;z-index:2;left:50%;bottom:28px;transform:translateX(-50%);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);color:#fff;animation:heroBob 2s ease-in-out 3}
-.hero__down:hover{background:rgba(255,255,255,.15)}
-@keyframes heroBob{50%{transform:translate(-50%,6px)}}
-@media (prefers-reduced-motion:reduce){.hero__down{animation:none}}
-@media (max-width:760px){.hero__inner{padding-bottom:96px}}
+@media (max-width:760px){.hero__inner{padding-bottom:64px}}
 
 /* Our Bicycle banner: taller, keep riders' heads */
 .phero--tall{min-height:600px}
-.phero--tall .phero__bg{object-position:center top}
+.phero--tall .phero__bg{object-position:center 75%}
 @media (max-width:760px){.phero--tall{min-height:440px}}
